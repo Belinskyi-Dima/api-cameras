@@ -26,7 +26,7 @@ const {getOklahomaCameras} = require("./oklahoma/index_semphore");
 const {getFlorida, proxyFloridaHlsFile} = require("./florida/index_semphore");
 const {getPenssylvania, } = require("./penssyilvania/index_semphore");
 const {getPenssylvaniaClousers} = require("./penssylvaniaClousers")
-const {roadClosuresProxy} = require("./roadClosuresProxy");
+const {roadClosuresProxy} = require("./roadClosuresProxy/index.js");
 const corsOptions = {
     origin: '*', // Дозволяємо доступ з будь-якого джерела
     // origin: ['https://admin-panel.truckerguideapp.com', 'https://truckerguideapp.com', 'https://admin-panel.truckmaster.app', 'https://truckmaster.app'],
@@ -330,7 +330,8 @@ app.get("/illinois", async (req, res) => {
 // ============ pensailvania
   app.get('/cameras/api/v1/penssylvania/:id', getPenssylvania); 
   app.get('/closures/api/v1/penssylvania', getPenssylvaniaClousers); // https://api-cameras.onrender.com/cameras/api/v1/penssylvania/6047?originUrl=https://pa-se4.arcadis-ivds.com:8200/chan-4419/
-  app.get("/cameras/api/v1/road-closures/proxy", roadClosuresProxy);  https://api-cameras.onrender.com/cameras/api/v1/road-closures/proxy
+  app.get("/cameras/api/v1/road-closures/proxy", roadClosuresProxy); 
+  
   // app.get('/api/v1/penssylvania/:id/:fileName', proxyPenssylvaniaHlsFile);
 // https://api-cameras.onrender.com/closures/api/v1/penssylvania
     // https://api-cameras.onrender.com/illinois?id=1487
